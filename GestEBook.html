@@ -1,0 +1,158 @@
+<!--====================================================
+			Developed by MJC 2026
+			Editado por MJC (26-28)
+========================================================-->
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestEBook V3.2.1</title>
+
+    <link rel="icon" type="image/x-icon" href="GEB.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="js/estilo.css">
+</head>
+<body data-theme="">
+    <div id="app-container">
+        <header class="main-header no-print" style="gap:10px;">
+            <button class="settings-button" id="settings-btn" type="button" aria-label="Abrir definições">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="#FFFFFF" aria-hidden="true">
+                    <path d="M0 0h24v24H0V0z" fill="none"></path>
+                    <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69-.98l-2.49-1c-.22-.08-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.22.08.49 0 .61-.22l2-3.46c.12-.22-.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"></path>
+                </svg>
+            </button>
+			
+			<button id="btnFullscreen" class="settings-button" title="Modo de Ecran">
+			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrows-fullscreen" viewBox="0 0 16 16">
+			  <path fill-rule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344 0a.5.5 0 0 1 .707 0l4.096 4.096V11.5a.5.5 0 1 1 1 0v3.975a.5.5 0 0 1-.5.5H11.5a.5.5 0 0 1 0-1h2.768l-4.096-4.096a.5.5 0 0 1 0-.707m0-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707m-4.344 0a.5.5 0 0 1-.707 0L1.025 1.732V4.5a.5.5 0 0 1-1 0V.525a.5.5 0 0 1 .5-.5H4.5a.5.5 0 0 1 0 1H1.732l4.096 4.096a.5.5 0 0 1 0 .707"/>
+			</svg>
+			</button>
+
+            <h1 id="header-title"></h1>
+            <span id="header-brand">GestEBook V3.2.1</span>
+        </header>
+
+        <nav class="main-nav no-print"></nav>
+
+        <main class="container">
+            <h2>A carregar dados ...</h2>
+        </main>
+
+        <div id="settings-modal" class="settings-modal no-print">
+            <div class="settings-modal-content">
+                <div class="settings-modal-header">
+                    <h2>Definições</h2>
+                    <span class="close-button" role="button" aria-label="Fechar">&times;</span>
+                </div>
+
+                <div class="module-content">
+                    <div class="form-group">
+                        <label for="header-name-input">Nome da Livraria</label>
+                        <input type="text" id="header-name-input">
+                        <button class="btn btn-primary" id="save-header-name-btn" type="button" style="margin-top: 0.5rem;">
+                            Salvar Nome
+                        </button>
+                    </div>
+
+                    <hr style="margin: 1.5rem 0;">
+
+                    <div class="form-group">
+                        <label>Tema de Cores</label>
+                        <div class="color-swatches">
+                            <div class="swatch blue" data-theme="theme-blue"></div>
+                            <div class="swatch green" data-theme="theme-green"></div>
+                            <div class="swatch purple" data-theme="theme-purple"></div>
+                            <div class="swatch grey" data-theme="theme-grey"></div>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 1.5rem 0;">
+
+                    <div class="form-group">
+                        <label>Backup Técnico (.json)</label>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 0;">
+                            Cria um ficheiro de segurança técnico. Use-o para restaurar a aplicação para um estado anterior.
+                        </p>
+                        <button class="btn btn-success" id="export-database-btn" type="button">Exportar Backup</button>
+                        <button class="btn btn-warning" id="import-database-btn" type="button">Importar (Salvar na BD)</button>
+                        <input type="file" id="import-file-input" accept=".json" style="display: none;">
+                    </div>
+
+                    <hr style="margin: 1.5rem 0;">
+
+                    <div class="form-group">
+                        <label>Edição em Massa (.csv via Excel)</label>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 0;">
+                            Exporte os dados para um ficheiro .zip que contém tabelas .csv para editar no Excel. Depois, importe o .zip para aplicar as alterações.
+                        </p>
+                        <button class="btn btn-success" id="export-excel-btn" type="button">Exportar para Excel</button>
+                        <button class="btn btn-warning" id="import-excel-btn" type="button">Importar Excel (Salvar na BD)</button>
+                        <input type="file" id="import-zip-input" accept=".zip,application/zip,application/x-zip-compressed" style="display: none;">
+                    </div>
+
+                    <hr style="margin: 1.5rem 0;">
+
+                    <div class="form-group">
+                        <label>Zona de Perigo</label>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 0;">
+                            Apaga permanentemente todos os dados da aplicação.
+                        </p>
+                        <button class="btn btn-danger" id="delete-database-btn" type="button">Apagar Base de Dados</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="printable-ficha-aluno"></div>
+
+    <div class="footer no-print">
+        Developed by MJC © <span id="year">2026</span> Todos os direitos reservados.
+    </div>
+<!-- POPUP DE CONFIRMAR -->
+<div id="appConfirmPopup" class="popup-overlay d-none">
+    <div class="popup-box">
+        <h3 id="appConfirmTitle">Confirmação</h3>
+        <p id="appConfirmMessage"></p>
+
+        <div class="popup-actions">
+            <button id="appConfirmCancel" class="btn btn-secondary">Cancelar</button>
+            <button id="appConfirmOk" class="btn btn-danger">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP DE ALERTA -->
+<div id="appAlertPopup" class="popup-overlay d-none">
+    <div class="popup-box">
+        <h3 id="appAlertTitle">Aviso</h3>
+        <p id="appAlertMessage"></p>
+
+        <div class="popup-actions">
+            <button id="appAlertOk" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+<script src="js/db.js"></script>
+<script src="js/state.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/views/alunos.js"></script>
+<script src="js/views/fornecedores.js"></script>
+<script src="js/views/livros.js"></script>
+<script src="js/views/pedidos.js"></script>
+<script src="js/views/encomendas.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
